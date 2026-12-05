@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#261522">
+  <title>Giro Perfetto · Turbe Card</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="gioco.css">
+  <link rel="stylesheet" href="giro-perfetto.css">
+  <script defer src="data.js"></script>
+  <script defer src="giro-perfetto.js"></script>
+</head>
+<body class="game-body">
+  <a class="skip" href="#perfetto">Vai al gioco</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="index.html" aria-label="Turbe Giovanili, inizio"><span class="face"><img src="mascotte.webp" alt=""></span><span>TURBE<br> GIOVANILI</span></a>
+      <nav class="nav" aria-label="Navigazione principale">
+        <a href="index.html">Iniziative</a>
+        <a href="index.html#card">Turbe Card</a>
+        <a href="index.html#simulatore">Simulatore</a>
+        <a href="gioco.html" aria-current="true">Gioca</a>
+        <a href="index.html#profilo">Profilo</a>
+        <a href="index.html#chi-siamo">Chi siamo</a>
+      </nav>
+    </div>
+  </header>
+  <main id="perfetto" class="shell game-shell" tabindex="-1">
+    <nav class="game-switch" aria-label="Giochi Turbe Card">
+      <a href="gioco.html">Giro Turbato</a>
+      <a href="giro-perfetto.html" aria-current="page">Giro Perfetto</a>
+      <a href="vero-o-turbato.html">Vero o Turbato?</a>
+    </nav>
+    <header class="game-header">
+      <div>
+        <p class="eyebrow">TURBE CARD</p>
+        <h1>Giro <span>Perfetto.</span></h1>
+        <p>Passa da ogni tappa e torna alla base con meno passi possibile.</p>
+      </div>
+      <div class="perfect-modes" role="group" aria-label="Modalità">
+        <button type="button" class="perfect-mode" id="perfect-weekly" aria-pressed="true" disabled>
+          <strong>Settimanale</strong><span>14 tappe</span>
+        </button>
+        <button type="button" class="perfect-mode" id="perfect-marathon" aria-pressed="false" disabled>
+          <strong>Maratona</strong><span id="perfect-catalog-count">Tutte le tappe</span>
+        </button>
+      </div>
+    </header>
+    <section class="game-board" aria-label="Partita">
+      <div class="game-stats perfect-stats" aria-label="Risultati in passi">
+        <div><span>Il tuo giro</span><strong id="perfect-steps">—</strong></div>
+        <div><span>Record locale</span><strong id="perfect-record">—</strong></div>
+        <div><span id="perfect-target-label">Giro perfetto</span><strong id="perfect-target">—</strong></div>
+      </div>
+      <div class="perfect-layout">
+        <section class="perfect-board-area" aria-labelledby="perfect-map-title">
+          <div class="map-heading perfect-map-heading">
+            <h2 id="perfect-map-title">Mappa del giro</h2>
+            <span id="perfect-round"></span>
+          </div>
+          <div class="perfect-map" id="perfect-map">
+            <canvas id="perfect-canvas" aria-hidden="true"></canvas>
+            <div class="perfect-markers" id="perfect-markers" role="group" aria-label="Tappe sulla mappa"></div>
+          </div>
+          <p class="map-caption">Mappa di gioco. Un passo per casella in orizzontale o in verticale.</p>
+          <div class="perfect-controls">
+            <button type="button" class="button game-primary" id="perfect-shuffle" disabled>Rimescola giro</button>
+            <button type="button" class="button border" id="perfect-undo" disabled>Annulla</button>
+            <button type="button" class="button border" id="perfect-restore" disabled>Riprendi record</button>
+          </div>
+          <p id="perfect-status" class="perfect-status" role="status">Caricamento delle convenzioni…</p>
+          <section class="game-offer perfect-offer" id="perfect-offer" aria-labelledby="perfect-offer-name" tabindex="-1" hidden>
+            <p class="game-offer-label">CONVENZIONE TURBE CARD</p>
+            <h3 id="perfect-offer-name"></h3>
+            <p id="perfect-offer-condition"></p>
+            <a class="text-link" id="perfect-offer-link" target="_blank" rel="noopener noreferrer">Scheda ufficiale</a>
+          </section>
+          <details class="perfect-rules">
+            <summary>Come si decide il giro perfetto?</summary>
+            <p>Vince il giro più corto. A pari passi, confronta i numeri delle tappe dalla partenza. Vince il giro che ha il numero più piccolo nel primo punto in cui i due ordini differiscono.</p>
+            <p>La sfida settimanale calcola il minimo esatto. In Maratona confronti il tuo giro con un percorso di riferimento.</p>
+          </details>
+        </section>
+        <section class="perfect-itinerary" aria-labelledby="perfect-route-title">
+          <div class="perfect-itinerary-heading">
+            <h2 id="perfect-route-title">Ordine delle tappe</h2>
+            <p>Tocca due tappe per invertire il tratto tra loro.</p>
+            <button type="button" class="text-link perfect-offer-jump" id="perfect-offer-jump" hidden>Vedi convenzione</button>
+            <div class="perfect-search" id="perfect-search" hidden>
+              <label for="perfect-filter">Cerca una tappa</label>
+              <input id="perfect-filter" type="search" placeholder="Nome del negozio o numero">
+            </div>
+          </div>
+          <div class="perfect-list">
+            <div class="perfect-base"><span>⟡</span> Partenza dalla base</div>
+            <ol id="perfect-route"></ol>
+            <p id="perfect-empty" class="perfect-empty" hidden>Nessuna tappa corrisponde alla ricerca.</p>
+            <div class="perfect-base"><span>⟡</span> Rientro alla base</div>
+          </div>
+        </section>
+      </div>
+    </section>
+    <noscript>Attiva JavaScript per giocare a Giro Perfetto.</noscript>
+    <footer class="game-footer"><a class="text-link" href="index.html#card">Scopri tutte le convenzioni Turbe Card</a></footer>
+  </main>
+</body>
+</html>

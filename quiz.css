@@ -1,0 +1,42 @@
+#turbe-quiz-preview { padding:24px 12px; display:flex; justify-content:center; }
+#turbe-quiz { --tq-bg:#910052; --tq-ink:#fff9f3; --tq-lime:#d5ef3e; --tq-panel:#fff9f3; --tq-dark:#39152b; --tq-soft:#f0e8ed; --tq-sub:#70596a; background:var(--tq-bg); color:var(--tq-ink); font-family:Arial,Helvetica,sans-serif; width:100%; max-width:430px; border-radius:24px; overflow:hidden; }
+#turbe-quiz * { box-sizing:border-box; }
+#turbe-quiz .tq-header { display:flex; justify-content:space-between; align-items:center; padding:26px 26px 0; gap:16px; }
+#turbe-quiz .tq-brand { position:relative; font-size:13px; font-weight:800; letter-spacing:-.4px; line-height:1.05; }
+#turbe-quiz .tq-brand-dot { position:absolute; font-size:9px; top:0; right:-9px; }
+#turbe-quiz .tq-tag { border:1px solid #ffffff66; border-radius:999px; padding:7px 10px; font-size:10px; font-weight:700; letter-spacing:1px; }
+#turbe-quiz .tq-intro { padding:30px 26px 23px; }
+#turbe-quiz .tq-eyebrow { display:block; color:var(--tq-lime); font-size:10px; letter-spacing:1.7px; font-weight:700; margin-bottom:11px; }
+#turbe-quiz h2 { margin:0; font-size:52px; line-height:.98; font-weight:800; letter-spacing:-2px; }
+#turbe-quiz h2 span { color:var(--tq-lime); }
+#turbe-quiz .tq-intro p { margin:15px 0 0; font-size:14px; line-height:1.5; max-width:270px; }
+#turbe-quiz #tq-content { padding:0 18px; }
+#turbe-quiz .tq-play { background:var(--tq-panel); color:var(--tq-dark); border-radius:18px; padding:22px; }
+#turbe-quiz .tq-meta { display:flex; gap:12px; justify-content:space-between; flex-wrap:wrap; font-size:11px; font-weight:700; letter-spacing:.4px; color:var(--tq-sub); }
+#turbe-quiz .tq-track { height:5px; display:flex; gap:5px; margin:12px 0 23px; }
+#turbe-quiz .tq-track span { flex:1; border-radius:5px; background:var(--tq-soft); }
+#turbe-quiz .tq-track span.tq-done { background:var(--tq-bg); }
+#turbe-quiz .tq-track span.tq-current { background:var(--tq-dark); }
+#turbe-quiz .tq-topic { font-size:10px; letter-spacing:1.5px; font-weight:700; color:var(--tq-sub); text-transform:uppercase; margin:0 0 10px; }
+#turbe-quiz .tq-question { font-size:24px; font-weight:700; line-height:1.22; letter-spacing:-.7px; margin:0 0 22px; min-height:88px; }
+#turbe-quiz .tq-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+#turbe-quiz button, #turbe-quiz .tq-cta { min-height:48px; padding:12px 15px; border:0; border-radius:12px; font:700 14px Arial,Helvetica,sans-serif; text-align:center; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:7px; }
+#turbe-quiz .tq-yes { background:var(--tq-lime); color:var(--tq-dark); }
+#turbe-quiz .tq-no { background:var(--tq-dark); color:var(--tq-panel); }
+#turbe-quiz button:disabled { opacity:.38; }
+#turbe-quiz button.tq-chosen:disabled { opacity:1; outline:2px solid var(--tq-bg); outline-offset:2px; }
+#turbe-quiz button:focus-visible, #turbe-quiz a:focus-visible { outline:3px solid var(--tq-bg); outline-offset:4px; }
+#turbe-quiz .tq-feedback { margin-top:21px; padding-top:18px; border-top:1px solid #39152b26; }
+#turbe-quiz .tq-feedback h3 { font-size:17px; line-height:1.3; margin:0 0 8px; font-weight:700; }
+#turbe-quiz .tq-feedback p { font-size:14px; line-height:1.5; margin:0 0 17px; }
+#turbe-quiz .tq-next, #turbe-quiz .tq-cta { background:var(--tq-bg); color:var(--tq-ink); width:100%; }
+#turbe-quiz .tq-result { text-align:center; }
+#turbe-quiz .tq-score { font-size:62px; font-weight:800; letter-spacing:-3px; line-height:1.1; margin:15px 0 12px; }
+#turbe-quiz .tq-result h3 { font-size:24px; line-height:1.2; margin:0 0 12px; letter-spacing:-.6px; }
+#turbe-quiz .tq-result p { font-size:14px; line-height:1.5; margin:0 0 20px; }
+#turbe-quiz .tq-result-links { display:grid; gap:9px; }
+#turbe-quiz .tq-secondary { background:var(--tq-soft); color:var(--tq-dark); }
+#turbe-quiz .tq-retry { background:transparent; color:var(--tq-sub); width:100%; margin-top:8px; }
+#turbe-quiz .tq-footer { padding:18px 22px 24px; font-size:10px; line-height:1.7; text-align:center; color:var(--tq-ink); }
+#turbe-quiz .tq-footer a { color:inherit; text-underline-offset:3px; }
+@media(max-width:380px) { #turbe-quiz-preview { padding:12px 0; } #turbe-quiz .tq-header { padding:23px 20px 0; } #turbe-quiz .tq-intro { padding:27px 20px 21px; } #turbe-quiz .tq-play { padding:19px; } #turbe-quiz .tq-question { font-size:22px; } }

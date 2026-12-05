@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#261522">
+  <title>Vero o Turbato? · Turbe Card</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="gioco.css">
+  <link rel="stylesheet" href="quiz.css">
+  <script defer src="quiz.js"></script>
+</head>
+<body class="game-body">
+  <a class="skip" href="#quiz">Vai al quiz</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="index.html" aria-label="Turbe Giovanili, inizio"><span class="face"><img src="mascotte.webp" alt=""></span><span>TURBE<br> GIOVANILI</span></a>
+      <nav class="nav" aria-label="Navigazione principale">
+        <a href="index.html">Iniziative</a>
+        <a href="index.html#card">Turbe Card</a>
+        <a href="index.html#simulatore">Simulatore</a>
+        <a href="gioco.html" aria-current="page">Gioca</a>
+        <a href="index.html#profilo">Profilo</a>
+        <a href="index.html#chi-siamo">Chi siamo</a>
+      </nav>
+    </div>
+  </header>
+  <main id="quiz" class="shell game-shell" tabindex="-1">
+    <nav class="game-switch" aria-label="Giochi Turbe Card">
+      <a href="gioco.html">Giro Turbato</a>
+      <a href="giro-perfetto.html">Giro Perfetto</a>
+      <a href="vero-o-turbato.html" aria-current="page">Vero o Turbato?</a>
+    </nav>
+<div id="turbe-quiz-preview" class="viz-dotted-background">
+  <section id="turbe-quiz" aria-label="Quiz Vero o Turbato">
+    <header class="tq-header">
+      <span class="tq-brand">TURBE<br>GIOVANILI</span>
+      <span class="tq-tag">TURBE CARD</span>
+    </header>
+    <div class="tq-intro">
+      <span class="tq-eyebrow">IL QUIZ DELLA COMMUNITY</span>
+      <h2>Vero o<br><span>Turbato?</span></h2>
+      <p>Quanto conosci la card che ti apre la città?</p>
+    </div>
+    <div id="tq-content" aria-live="polite" aria-atomic="true"></div>
+    <footer class="tq-footer">5 domande · circa 30 secondi · nessuna iscrizione<br><a href="https://www.turbegiovanili.it/turbe-card/" target="_blank" rel="noopener noreferrer">Informazioni dalla pagina Turbe Card ↗</a></footer>
+  </section>
+</div>
+  </main>
+</body>
+</html>

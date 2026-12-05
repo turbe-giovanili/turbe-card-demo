@@ -1,0 +1,323 @@
+.perfect-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  flex: none;
+}
+
+.perfect-mode {
+  display: grid;
+  gap: 2px;
+  min-width: 103px;
+  padding: 9px 12px;
+  border: 1px solid #b889a8;
+  border-radius: 10px;
+  color: #fff;
+  background: #422039;
+  text-align: left;
+  font-size: .86rem;
+  line-height: 1.25;
+}
+
+.perfect-mode span {
+  font-size: .75rem;
+}
+
+.perfect-mode:not(:disabled):hover {
+  border-color: #fff;
+}
+
+.perfect-mode[aria-pressed="true"] {
+  border-color: var(--lime);
+  color: var(--ink);
+  background: var(--lime);
+}
+
+.perfect-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.perfect-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  padding: clamp(12px, 2.6vw, 24px);
+}
+
+#perfect-round {
+  color: var(--plum);
+  font-size: .83rem;
+  font-weight: 750;
+}
+
+.perfect-map {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 218px;
+  aspect-ratio: 1.55;
+  border: 1px solid #cfaac5;
+  border-radius: 15px;
+  background: #f9ecf4;
+  overflow: hidden;
+}
+
+.perfect-map canvas,
+.perfect-markers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.perfect-markers {
+  pointer-events: none;
+}
+
+.perfect-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  min-width: 34px;
+  min-height: 34px;
+  padding: 2px;
+  border: 2px solid var(--plum);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--plum);
+  box-shadow: 0 2px var(--plum);
+  font-weight: 850;
+  font-size: .83rem;
+  font-variant-numeric: tabular-nums;
+  pointer-events: auto;
+}
+
+.perfect-pin:hover,
+.perfect-pin[aria-pressed="true"] {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.perfect-pin:focus-visible {
+  z-index: 1;
+}
+
+.perfect-pin-base {
+  min-width: 40px;
+  min-height: 27px;
+  background: var(--plum);
+  color: #fff;
+  font-size: .7rem;
+  pointer-events: none;
+}
+
+.perfect-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.perfect-controls button:disabled {
+  filter: none;
+  opacity: .53;
+}
+
+.perfect-status {
+  min-height: 2.75em;
+  margin-top: 10px;
+  color: var(--plum);
+  font-size: .94rem;
+  font-weight: 750;
+  line-height: 1.38;
+}
+
+.perfect-status[data-result="win"] {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--lime);
+}
+
+.perfect-offer {
+  margin-top: 7px;
+  scroll-margin-top: 148px;
+}
+
+.perfect-offer-jump {
+  margin-top: 8px;
+}
+
+.perfect-rules {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.45;
+}
+
+.perfect-rules summary {
+  color: var(--plum);
+  font-weight: 750;
+}
+
+.perfect-rules p {
+  margin-top: 7px;
+}
+
+.perfect-itinerary {
+  overflow: hidden;
+  border: 1px solid #eadce5;
+  border-radius: 15px;
+  background: #fcf8fa;
+}
+
+.perfect-itinerary-heading {
+  padding: 14px;
+  border-bottom: 1px solid #eadce5;
+}
+
+.perfect-itinerary-heading h2 {
+  font-size: clamp(1.17rem, 2.4vw, 1.58rem);
+}
+
+.perfect-itinerary-heading p,
+.perfect-empty {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.35;
+}
+
+.perfect-search {
+  display: grid;
+  gap: 5px;
+  margin-top: 11px;
+  color: var(--plum);
+  font-size: .82rem;
+  font-weight: 720;
+}
+
+.perfect-search input {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 9px;
+  border: 1px solid #cbb1c4;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.perfect-list {
+  max-height: 421px;
+  overflow: auto;
+  padding: 9px;
+  scrollbar-gutter: stable;
+}
+
+.perfect-list ol {
+  margin: 0;
+  padding: 0 0 0 30px;
+  color: var(--muted);
+  font-size: .81rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.perfect-list li {
+  padding: 2px 0;
+}
+
+.perfect-base {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 5px;
+  color: var(--plum);
+  font-size: .83rem;
+  font-weight: 750;
+}
+
+.perfect-base span {
+  font-size: 1.1rem;
+}
+
+.perfect-stop {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 40px;
+  padding: 4px 7px;
+  border: 1px solid #e8d5e2;
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  text-align: left;
+  font-size: .86rem;
+  font-weight: 670;
+  line-height: 1.23;
+  overflow-wrap: anywhere;
+}
+
+.perfect-stop:hover {
+  border-color: var(--plum);
+}
+
+.perfect-stop[aria-pressed="true"] {
+  border-color: var(--plum);
+  background: #f1f8bd;
+}
+
+.perfect-stop-id {
+  display: grid;
+  place-items: center;
+  min-height: 26px;
+  border-radius: 5px;
+  background: #f0dfeb;
+  color: var(--plum);
+  font-weight: 850;
+}
+
+.perfect-stop:focus-visible {
+  position: relative;
+  outline-offset: 0;
+  z-index: 1;
+}
+
+@media (max-width: 750px) {
+  .perfect-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .perfect-stats {
+    position: sticky;
+    top: 74px;
+    z-index: 2;
+  }
+
+  .perfect-list {
+    max-height: 340px;
+  }
+}
+
+@media (max-width: 660px) {
+  .perfect-stats {
+    top: 82px;
+  }
+}
+
+@media (max-width: 530px) {
+  .perfect-pin {
+    min-width: 30px;
+    min-height: 30px;
+    font-size: .78rem;
+  }
+
+  .perfect-pin-base {
+    min-width: 32px;
+    min-height: 24px;
+    font-size: .64rem;
+  }
+}

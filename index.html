@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#261522">
+  <meta name="description" content="Scopri la Turbe Card gratuita, le convenzioni, il simulatore di risparmio e le iniziative di Turbe Giovanili.">
+  <title>Turbe Card · Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="profilo.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="profilo.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="#inizio" aria-label="Turbe Giovanili, inizio"><span class="face"><img src="mascotte.webp" alt=""></span><span>TURBE<br> GIOVANILI</span></a>
+      <nav class="nav" aria-label="Navigazione principale">
+        <a href="#inizio" data-route="inizio">Iniziative</a>
+        <a href="#card" data-route="card">Turbe Card</a>
+        <a href="#simulatore" data-route="simulatore">Simulatore</a>
+        <a href="gioco.html">Gioca</a>
+        <a href="#profilo" data-route="profilo">Profilo</a>
+        <a href="#chi-siamo" data-route="chi-siamo">Chi siamo</a>
+      </nav>
+    </div>
+  </header>
+  <div class="demo-note"><div class="shell"><strong>Demo indipendente · 0.1.8</strong><span>Eventi e convenzioni da dati del 21 novembre 2026</span></div></div>
+  <main id="contenuto" class="shell" tabindex="-1">
+    <section id="page-inizio" class="page" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">LA TESSERA DELLA COMMUNITY</p>
+          <h1 id="home-title">Turbe<span> Card.</span></h1>
+          <p>La Turbe Card è gratuita. Scopri i vantaggi nei locali, nei negozi e agli eventi in Romagna.</p>
+          <div class="actions"><a class="button lime" href="#card">Esplora le convenzioni</a><a class="button ghost nearby-entry" href="#avvisi">Avvisi di vicinanza</a><a class="button ghost" href="#simulatore">Calcola il risparmio</a></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="ticket-shadow"></div>
+          <div class="ticket"><div class="ticket-top"><span>TURBE GIOVANILI</span><span>✦</span></div><div class="ticket-name">Turbe<br>Card<span>.</span></div><div class="ticket-face"><img src="mascotte.webp" alt=""></div><div class="ticket-bottom">TESSERA ASSOCIATIVA</div></div>
+          <span class="art-spark">✳</span>
+        </div>
+      </div>
+      <section class="agenda" aria-labelledby="agenda-title">
+        <div class="section-head"><div><p class="eyebrow magenta">AGENDA</p><h2 id="agenda-title">Prossime iniziative</h2></div><a class="text-link" href="https://www.turbegiovanili.it/eventi/" target="_blank" rel="noopener">Calendario ufficiale</a></div>
+        <div id="events" class="event-grid"></div>
+      </section>
+    </section>
+    <section id="page-card" class="page" aria-labelledby="card-title" hidden>
+      <header class="page-intro">
+        <div><p class="eyebrow">TURBE CARD GRATUITA</p><h1 id="card-title">Le convenzioni</h1><p>Trova i vantaggi nella tua città, scopri cosa include ogni offerta e scegli dove usare la Card.</p></div>
+        <a class="button lime" href="https://www.turbegiovanili.it/turbe-card/" target="_blank" rel="noopener">Informazioni sulla Card</a>
+      </header>
+      <section class="card-panel info-panel" aria-labelledby="nearby-title">
+        <h2 id="nearby-title">Avvisi di vicinanza</h2>
+        <p>Prova una notifica oppure configura gli avvisi Android per quattro attività nel centro di Ravenna.</p>
+        <div class="nearby-actions">
+          <a class="button border nearby-entry" href="#avvisi">Apri gli avvisi</a>
+        </div>
+      </section>
+      <div class="card-panel filters" role="search" aria-label="Cerca convenzioni">
+        <label class="field search-field">Cerca un’attività<input id="offer-search" type="search" placeholder="Es. pizza, libreria, arrampicata"></label>
+        <label class="field">Città <select id="offer-city"></select></label>
+        <label class="field">Categoria <select id="offer-category"></select></label>
+        <label class="field">Vantaggio <select id="offer-type"></select></label>
+        <div class="filter-bottom"><label class="check"><input id="best-deals" type="checkbox"> Best Deals</label><button id="clear" class="text-link" type="button">Azzera filtri</button></div>
+      </div>
+      <div class="results-bar"><p id="offer-count" role="status"></p><label class="compact-field">Ordina <select id="offer-sort"><option value="recent">Più recenti</option><option value="alpha">Nome A–Z</option><option value="percent">Sconto % più alto</option></select></label></div>
+      <div id="offers" class="offers-grid"></div>
+      <div class="center"><button class="button border" id="load-offers" type="button">Mostra altre attività</button></div>
+    </section>
+    <section id="page-avvisi" class="page" aria-labelledby="alerts-title" hidden>
+      <header class="page-intro">
+        <div><h1 id="alerts-title">Avvisi di vicinanza</h1><p>L’app Android può avvisarti entro 5 km dalle attività pilota nel centro di Ravenna.</p></div>
+      </header>
+      <div class="sim-columns">
+        <section class="card-panel info-panel" aria-labelledby="alerts-preview-title">
+          <h2 id="alerts-preview-title">Prova una notifica</h2>
+          <p>Nel sito puoi vedere un’anteprima senza usare la posizione. Nell’app Android puoi inviare una vera notifica di prova al telefono.</p>
+          <div class="nearby-actions"><button class="button lime" id="preview-alert" type="button" aria-controls="sample-alert" aria-expanded="false">Mostra l’anteprima</button></div>
+          <div class="sample-alert" id="sample-alert" hidden>
+            <p class="sample-label">Esempio di notifica</p>
+            <h3>Sei vicino a Pizza Futura</h3>
+            <p>Scopri la convenzione della Turbe Card.</p>
+            <a class="text-link" href="#card?attivita=pizza-futura">Vedi la convenzione</a>
+          </div>
+        </section>
+        <section class="card-panel info-panel" aria-labelledby="alerts-location-title">
+          <h2 id="alerts-location-title">Posizione e avvisi automatici</h2>
+          <p>Nell’app Android puoi attivare e spegnere gli avvisi. Quando sono attivi, Android usa la posizione precisa anche con l’app in sottofondo. La posizione resta sul telefono e l’app non conserva gli spostamenti.</p>
+          <div class="nearby-actions" id="nearby-settings" hidden><a class="button border" href="turbe://avvisi">Apri gli avvisi Android</a></div>
+          <ul class="pilot-list">
+            <li><a href="#card?attivita=pizza-futura">Pizza Futura</a> · Via Giuseppe Mazzini 41</li>
+            <li><a href="#card?attivita=libreria-scattisparsi">Libreria Scattisparsi</a> · Via Sant’Agata 8</li>
+            <li><a href="#card?attivita=barbara-liverani-studio">Barbara Liverani Studio</a> · Via Girolamo Rossi 21</li>
+            <li><a href="#card?attivita=mercato-coperto-ravenna">Mercato Coperto Ravenna</a> · Piazza Andrea Costa 6</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section id="page-simulatore" class="page" aria-labelledby="sim-title" hidden>
+      <header class="page-intro sim-intro"><div><p class="eyebrow">TURBE CARD</p><h1 id="sim-title">Quanto risparmi?</h1><p>Inserisci le tue spese mensili e confronta tre modi di usare la Card in un anno.</p></div><span class="sim-mark" aria-hidden="true">%</span></header>
+      <div class="sim-columns">
+        <section class="card-panel budget-panel" aria-labelledby="budget-title">
+          <div class="section-head"><h2 id="budget-title">Le tue spese</h2><button id="example" class="text-link" type="button">Carica un esempio</button></div>
+          <label class="field city-field">Dove useresti la Card? <select id="sim-city"></select></label>
+          <div id="budget-fields"></div>
+          <p id="budget-total" class="budget-total"></p>
+        </section>
+        <section class="card-panel scenario-panel" aria-labelledby="scenario-title">
+          <h2 id="scenario-title">Risparmio in un anno</h2>
+          <p class="muted">Percentuale delle spese mensili che ipotizzi di fare con le convenzioni selezionate.</p>
+          <div id="profiles" class="profiles" role="group" aria-label="Profilo di utilizzo"></div>
+          <div id="summary" aria-live="polite"></div>
+          <details class="method"><summary>Come calcoliamo il risparmio</summary><p>Per ogni categoria, il profilo ipotizza di spendere una parte del budget presso l’attività scelta. Su quella spesa applichiamo lo sconto per i mesi previsti dall’offerta. Per gli sconti su singoli acquisti stimiamo un solo utilizzo all’anno, usando il prezzo intero di un acquisto ammissibile. Sommiamo gli sconti stimati. La Card è gratuita.</p></details>
+        </section>
+      </div>
+      <section class="plan-section" aria-labelledby="plan-title">
+        <div class="section-head"><div><p class="eyebrow magenta">IL TUO PIANO</p><h2 id="plan-title">Attività che puoi usare</h2></div><a class="text-link" href="#card">Vedi tutte le convenzioni</a></div>
+        <p class="muted plan-lead">Prova un’attività diversa per categoria. Trovi anche i vantaggi senza un importo di risparmio verificabile.</p>
+        <div id="plans"></div>
+      </section>
+    </section>
+    <section id="page-profilo" class="page" aria-labelledby="profile-title" hidden>
+      <header class="page-intro profile-intro">
+        <div><p class="eyebrow">TURBE CARD · AREA DI PROVA</p><h1 id="profile-title">Il tuo profilo</h1><p>Prova a iscriverti a un evento, preparare una candidatura e ritrovarla al prossimo accesso.</p></div>
+      </header>
+      <p class="profile-notice">Le iscrizioni e le candidature di prova restano su questo dispositivo. Usa soltanto dati fittizi.</p>
+      <div id="profile-login" class="profile-login">
+        <form id="profile-form" class="card-panel profile-form" aria-labelledby="profile-login-title">
+          <h2 id="profile-login-title">Accedi al profilo di prova</h2>
+          <label class="field">Email di prova<input id="profile-email" name="email" type="email" autocomplete="off" required></label>
+          <label class="field">Password di prova<input id="profile-password" name="password" type="password" autocomplete="off" required></label>
+          <button class="button lime" type="submit">Accedi</button>
+          <p id="profile-login-status" class="profile-feedback" role="status"></p>
+        </form>
+        <section class="card-panel profile-accounts" aria-labelledby="profile-accounts-title">
+          <h2 id="profile-accounts-title">Account disponibili</h2>
+          <div id="profile-account-list"></div>
+          <p class="muted">Password per entrambi <strong><code>TurbeDemo26!</code></strong></p>
+        </section>
+      </div>
+      <section id="profile-dashboard" aria-labelledby="profile-dashboard-title" hidden>
+        <div class="profile-welcome">
+          <div><h2 id="profile-dashboard-title" tabindex="-1"></h2><p id="profile-summary" class="muted"></p></div>
+          <button class="button border" id="profile-logout" type="button">Esci</button>
+        </div>
+        <div class="profile-filters" role="group" aria-label="Tipo di iniziativa">
+          <button class="button border" type="button" value="event" aria-pressed="true">Eventi</button>
+          <button class="button border" type="button" value="call" aria-pressed="false">Bandi</button>
+          <label class="check"><input id="profile-mine" type="checkbox"> Solo le mie attività</label>
+        </div>
+        <p id="profile-status" class="profile-feedback" role="status"></p>
+        <div id="profile-items" class="profile-grid"></div>
+      </section>
+    </section>
+    <section id="page-chi-siamo" class="page" aria-labelledby="about-title" hidden>
+      <header class="page-intro">
+        <div><p class="eyebrow">TURBE GIOVANILI APS</p><h1 id="about-title">Chi siamo</h1><p>Organizziamo eventi e progetti culturali e sociali per dare ai giovani nuovi spazi di incontro e di partecipazione.</p></div>
+      </header>
+      <div class="sim-columns">
+        <section class="card-panel info-panel">
+          <h2>Da dove veniamo</h2>
+          <p>Il gruppo che ha dato vita a Turbe Giovanili si è incontrato nell’ottobre 2018, lavorando a iniziative sull’Europa nelle scuole secondarie di Ravenna. Il progetto è stato presentato al pubblico nel settembre 2019, con una serie di podcast dedicati a temi come la parità di genere, l’istruzione e l’Unione europea. Oggi l’associazione promuove attività a Ravenna, Forlì e in altre città.</p>
+          <a class="text-link" href="https://www.turbegiovanili.it/storia/" target="_blank" rel="noopener">Leggi la storia di Turbe Giovanili</a>
+        </section>
+        <section class="card-panel info-panel">
+          <h2>Il team</h2>
+          <p>Attivisti, creativi e progettisti si occupano di attività sul territorio, comunicazione e sviluppo dei progetti. Puoi conoscere le persone del team, partecipare alle iniziative o scriverci.</p>
+          <div class="about-links">
+            <a class="text-link" href="https://www.turbegiovanili.it/team/" target="_blank" rel="noopener">Conosci il team</a>
+            <a class="text-link" href="https://www.turbegiovanili.it/eventi/" target="_blank" rel="noopener">Guarda le iniziative</a>
+            <a class="text-link" href="mailto:info@turbegiovanili.it">info@turbegiovanili.it</a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="footer shell"><span>Demo · Immagini e dati da Turbe Giovanili APS</span><a href="https://www.turbegiovanili.it/turbe-card/" target="_blank" rel="noopener">Fonte e condizioni ufficiali</a><span id="last-sync"></span></footer>
+</body>
+</html>

@@ -1,0 +1,138 @@
+.profile-notice {
+  margin-bottom: 16px;
+  padding: 11px 14px;
+  border: 1px solid #e6d3e1;
+  border-radius: 12px;
+  color: var(--plum);
+  background: #f3e8ef;
+  line-height: 1.4;
+  font-size: .9rem;
+}
+
+.profile-login, .profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+.profile-form, .profile-accounts {
+  display: grid;
+  gap: 12px;
+}
+
+.profile-form h2, .profile-accounts h2 {
+  font-size: 1.45rem;
+}
+
+.profile-form > button {
+  justify-self: start;
+}
+
+#profile-account-list {
+  display: grid;
+  gap: 8px;
+}
+
+.profile-account {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #e2d0dd;
+  border-radius: 9px;
+  color: var(--ink);
+  background: #f9f2f6;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.profile-account:hover {
+  border-color: var(--plum);
+}
+
+.profile-account span {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.profile-feedback {
+  color: var(--plum);
+  font-size: .89rem;
+  font-weight: 720;
+}
+
+.profile-feedback:empty {
+  margin: 0;
+}
+
+.profile-welcome, .profile-filters, .profile-item-meta, .profile-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profile-welcome, .profile-item-meta {
+  justify-content: space-between;
+}
+
+.profile-welcome, .profile-filters, #profile-status:not(:empty) {
+  margin-bottom: 13px;
+}
+
+.profile-filters [aria-pressed="true"] {
+  background: var(--plum);
+  color: #fff;
+}
+
+.profile-item {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.profile-item-meta {
+  width: 100%;
+  color: var(--muted);
+  font-size: .83rem;
+}
+
+.profile-item-meta strong {
+  padding: 4px 8px;
+  border-radius: 7px;
+  color: var(--plum);
+  background: #f3e5ee;
+}
+
+.profile-item form {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin-top: 5px;
+}
+
+.profile-item form > button {
+  justify-self: start;
+}
+
+.profile-item textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #dcd0d9;
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+}
+
+.profile-saved-note {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: var(--muted);
+}
+
+@media (max-width: 660px) {
+  .profile-login, .profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
